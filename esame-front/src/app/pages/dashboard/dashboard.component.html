@@ -1,0 +1,86 @@
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+    <div>
+        <h1 class="h3 fw-bold mb-0">Ciao, {{ authSrv.currentUser()?.firstName }}</h1>
+        <p class="text-muted mb-0">
+            {{ authSrv.isReferente() ? 'Panoramica della formazione aziendale' : 'Il tuo percorso formativo' }}
+        </p>
+    </div>
+</div>
+
+@if (loading()) {
+<div class="text-center text-muted border rounded p-4">Caricamento…</div>
+} @else {
+<div class="row g-3 mb-4">
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card h-100 p-3">
+            <div class="fs-3 fw-semibold lh-1">{{ totale() }}</div>
+            <div class="small text-muted">{{ authSrv.isReferente() ? 'Assegnazioni totali' : 'Corsi assegnati' }}</div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card h-100 p-3">
+            <div class="fs-3 fw-semibold lh-1">{{ conteggio('Assegnato') }}</div>
+            <div class="small text-muted">In corso</div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card h-100 p-3">
+            <div class="fs-3 fw-semibold lh-1">{{ conteggio('Completato') }}</div>
+            <div class="small text-muted">Completati</div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card h-100 p-3">
+            <div class="fs-3 fw-semibold lh-1">{{ conteggio('Scaduto') }}</div>
+            <div class="small text-muted">Scaduti</div>
+        </div>
+    </div>
+</div>
+
+<div class="card p-3 mb-4">
+    <h2 class="h5 fw-bold mb-3">Collegamenti rapidi</h2>
+    <div class="d-flex flex-wrap gap-2">
+        @if (authSrv.isReferente()) {
+        <a class="btn btn-success" routerLink="/corsi">Catalogo corsi</a>
+        <a class="btn btn-success" routerLink="/assegnazioni">Assegnazioni</a>
+        <a class="btn btn-success" routerLink="/statistiche">Statistiche</a>
+        } @else {
+        <a class="btn btn-success" routerLink="/miei-corsi">I miei corsi</a>
+        }
+    </div>
+</div>
+
+@if (!authSrv.isReferente()) {
+<div class="card p-3">
+    <h2 class="h5 fw-bold mb-3">Prossime scadenze</h2>
+    @if (prossime().length === 0) {
+    <div class="text-center text-muted border rounded p-4">Nessun corso in scadenza</div>
+    } @else {
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Corso</th>
+                    <th>Scadenza</th>
+                    <th>Stato</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (a of prossime(); track a.id) {
+                <tr>
+                    <td class="fw-semibold">{{ a.corso.titolo }}</td>
+                    <td>{{ a.dataScadenza }}</td>
+                    <td><span class="badge" [class]="'badge ' + statoBadgeClass(a.stato)">{{ a.stato }}</span></td>
+                    <td class="text-end">
+                        <a class="btn btn-outline-secondary btn-sm" [routerLink]="['/assegnazioni', a.id]">Dettaglio</a>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    }
+</div>
+}
+}

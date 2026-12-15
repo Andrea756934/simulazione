@@ -1,0 +1,44 @@
+:host {
+    display: block;
+}
+
+.nav-link {
+    padding: 0.25rem 0.5rem !important;
+    border-radius: 0.75rem;
+    transition: background-color 0.15s ease;
+}
+
+.nav-link:hover,
+.nav-link.show {
+    background-color: #f1f5f9;
+}
+
+.profile-picture {
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px #cbd5e1, 0 2px 6px rgba(15, 23, 42, 0.12);
+}
+
+.dropdown-menu {
+    min-width: 180px;
+    padding: 0.35rem;
+    border: 1px solid var(--line);
+    border-radius: 0.65rem;
+    box-shadow: 0 14px 34px -14px rgba(15, 23, 42, 0.25);
+}
+
+.dropdown-item {
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 0.45rem;
+}
+
+.dropdown-item.text-danger:hover {
+    background-color: #fef2f2;
+}
+
+@media (max-width: 575.98px) {
+    .profile-picture {
+        width: 28px;
+        height: 28px;
+    }
+}

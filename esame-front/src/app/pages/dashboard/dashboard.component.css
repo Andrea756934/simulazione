@@ -1,0 +1,18 @@
+:host {
+    display: block;
+}
+
+.card.h-100.p-3 {
+    border-left: 4px solid var(--brand);
+    transition: box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.card.h-100.p-3:hover {
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06), 0 18px 34px -24px rgba(15, 23, 42, 0.3);
+}
+
+.card .fs-3 {
+    color: var(--brand);
+    font-weight: 800 !important;
+    letter-spacing: -0.03em;
+}

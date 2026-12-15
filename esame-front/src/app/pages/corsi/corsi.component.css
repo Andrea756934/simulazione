@@ -1,0 +1,17 @@
+:host {
+    display: block;
+}
+
+.card h2 {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.table td .btn-sm {
+    white-space: nowrap;
+}
+
+.card .form-check {
+    padding-left: 1.75rem;
+}

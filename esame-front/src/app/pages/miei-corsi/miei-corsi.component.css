@@ -1,0 +1,17 @@
+:host {
+    display: block;
+}
+
+.table td .btn-sm {
+    white-space: nowrap;
+}
+
+.table td strong {
+    color: var(--ink);
+}
+
+.card .d-flex.flex-wrap.gap-2.mb-3 .btn-sm {
+    border-radius: 999px;
+    padding-right: 0.9rem;
+    padding-left: 0.9rem;
+}

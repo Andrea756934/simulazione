@@ -1,0 +1,44 @@
+<nav class="navbar navbar-expand bg-white border-bottom sticky-top">
+    <div class="container">
+        <a class="navbar-brand" routerLink="/dashboard">
+            Academy
+        </a>
+        <div class="navbar-collapse justify-content-between">
+            <ul class="navbar-nav me-auto flex-row flex-wrap">
+                @if (currentUser()) {
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">Panoramica</a>
+                </li>
+                @if (isReferente()) {
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/corsi" routerLinkActive="active">Catalogo corsi</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/assegnazioni" routerLinkActive="active">Assegnazioni</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/statistiche" routerLinkActive="active">Statistiche</a>
+                </li>
+                } @else {
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/miei-corsi" routerLinkActive="active">I miei corsi</a>
+                </li>
+                }
+                }
+            </ul>
+            <div class="d-flex">
+                <ul class="navbar-nav align-items-center">
+
+                    <app-nav-user *ifAuthenticated="true; else loginBtn" [user]="currentUser()!"
+                        (logout)="logout()"></app-nav-user>
+
+                    <ng-template #loginBtn>
+                        <li class="nav-item">
+                            <button class="btn btn-success btn-sm" routerLink="/login">Accedi</button>
+                        </li>
+                    </ng-template>
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>

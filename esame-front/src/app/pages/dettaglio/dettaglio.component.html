@@ -1,0 +1,63 @@
+<a class="btn btn-outline-secondary btn-sm" [routerLink]="authSrv.isReferente() ? '/assegnazioni' : '/miei-corsi'">
+    ← Indietro
+</a>
+
+@if (loading()) {
+<div class="text-center text-muted border rounded p-4 mt-3">Caricamento…</div>
+} @else if (error()) {
+<div class="alert alert-danger mt-3">{{ error() }}</div>
+} @else if (assegnazione(); as item) {
+<div class="card p-3 mt-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+        <div>
+            <h1 class="h3 fw-bold mb-0">{{ item.corso.titolo }}</h1>
+            <p class="text-muted mb-0">
+                {{ item.corso.categoria }} · {{ item.corso.durataOre }} ore
+                @if (item.corso.obbligatorio) {
+                · <span class="badge text-bg-warning">Obbligatorio</span>
+                }
+            </p>
+        </div>
+        <span class="badge" [class]="'badge ' + statoBadgeClass(item.stato)">{{ item.stato }}</span>
+    </div>
+
+    <p class="mb-4">{{ item.corso.descrizione || 'Nessuna descrizione disponibile.' }}</p>
+
+    <div class="row g-3">
+        @if (authSrv.isReferente()) {
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card h-100 p-3">
+                <div class="small text-muted">Dipendente</div>
+                <div class="fw-semibold">{{ item.dipendente.fullName }}</div>
+            </div>
+        </div>
+        }
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card h-100 p-3">
+                <div class="small text-muted">Data di assegnazione</div>
+                <div class="fw-semibold">{{ item.dataAssegnazione }}</div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card h-100 p-3">
+                <div class="small text-muted">Data di scadenza</div>
+                <div class="fw-semibold">{{ item.dataScadenza }}</div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card h-100 p-3">
+                <div class="small text-muted">Data di completamento</div>
+                <div class="fw-semibold">{{ item.dataCompletamento ?? '—' }}</div>
+            </div>
+        </div>
+    </div>
+
+    @if (!authSrv.isReferente() && (item.stato === 'Assegnato' || item.stato === 'Scaduto')) {
+    <div class="mt-4">
+        <button class="btn btn-success" type="button" (click)="completa()" [disabled]="busy()">
+            {{ busy() ? 'Salvataggio…' : 'Segna come completato' }}
+        </button>
+    </div>
+    }
+</div>
+}

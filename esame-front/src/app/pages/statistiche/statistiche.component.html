@@ -1,0 +1,94 @@
+<div class="mb-4">
+    <h1 class="h3 fw-bold mb-0">Statistiche</h1>
+    <p class="text-muted mb-0">Riepilogo di assegnazioni e completamenti per mese, categoria e dipendente</p>
+</div>
+
+<div class="card p-3 mb-4">
+    <form class="row g-3 align-items-end" [formGroup]="filterForm">
+        <div class="col-12 col-sm-6 col-lg-3">
+            <label class="form-label fw-semibold small">Mese</label>
+            <input class="form-control" type="month" formControlName="mese">
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <label class="form-label fw-semibold small">Categoria</label>
+            <select class="form-select" formControlName="categoria">
+                <option value="">Tutte</option>
+                @for (cat of categorie(); track cat) {
+                <option [value]="cat">{{ cat }}</option>
+                }
+            </select>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <label class="form-label fw-semibold small">Dipendente</label>
+            <select class="form-select" formControlName="dipendenteId">
+                <option value="">Tutti</option>
+                @for (dipendente of dipendenti(); track dipendente.id) {
+                <option [value]="dipendente.id">{{ dipendente.fullName }}</option>
+                }
+            </select>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <button class="btn btn-outline-secondary w-100" type="button" (click)="reset()">Azzera filtri</button>
+        </div>
+    </form>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-12 col-md-4">
+        <div class="card h-100 p-3">
+            <div class="fs-3 fw-semibold lh-1">{{ totali().assegnati }}</div>
+            <div class="small text-muted">Corsi assegnati</div>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
+        <div class="card h-100 p-3">
+            <div class="fs-3 fw-semibold lh-1">{{ totali().completati }}</div>
+            <div class="small text-muted">Corsi completati</div>
+        </div>
+    </div>
+    <div class="col-12 col-md-4">
+        <div class="card h-100 p-3">
+            <div class="fs-3 fw-semibold lh-1">{{ totali().percentuale }}%</div>
+            <div class="small text-muted">Percentuale di completamento</div>
+        </div>
+    </div>
+</div>
+
+<div class="card p-3">
+    @if (loading()) {
+    <div class="text-center text-muted border rounded p-4">Caricamento…</div>
+    } @else if (righe().length === 0) {
+    <div class="text-center text-muted border rounded p-4">Nessun dato per i filtri selezionati</div>
+    } @else {
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Mese</th>
+                    <th>Categoria</th>
+                    <th>Assegnati</th>
+                    <th>Completati</th>
+                    <th>% completamento</th>
+                    <th class="w-25"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (row of righe(); track row.mese + row.categoria) {
+                <tr>
+                    <td>{{ row.mese }}</td>
+                    <td>{{ row.categoria }}</td>
+                    <td>{{ row.numeroAssegnazioni }}</td>
+                    <td>{{ row.numeroCompletamenti }}</td>
+                    <td>{{ row.percentualeCompletamento }}%</td>
+                    <td>
+                        <div class="progress" role="progressbar" [attr.aria-valuenow]="row.percentualeCompletamento" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" [style.width.%]="row.percentualeCompletamento"></div>
+                        </div>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    }
+</div>

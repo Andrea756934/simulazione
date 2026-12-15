@@ -1,0 +1,23 @@
+:host {
+    display: block;
+}
+
+/* Notifiche */
+
+button.alert {
+    max-width: 360px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-radius: 0.65rem;
+    box-shadow: 0 14px 30px -14px rgba(15, 23, 42, 0.35) !important;
+}
+
+button.alert-success {
+    color: #ffffff;
+    background-color: var(--brand);
+}
+
+button.alert-danger {
+    color: #ffffff;
+    background-color: #dc3545;
+}

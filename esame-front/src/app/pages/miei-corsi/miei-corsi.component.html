@@ -1,0 +1,110 @@
+<div class="mb-4">
+    <h1 class="h3 fw-bold mb-0">I miei corsi</h1>
+    <p class="text-muted mb-0">Corsi assegnati a te, con scadenze e stato</p>
+</div>
+
+<div class="card p-3 mb-4">
+    <form class="row g-3 align-items-end" [formGroup]="filterForm">
+        <div class="col-12 col-sm-6 col-lg-2">
+            <label class="form-label fw-semibold small">Stato</label>
+            <select class="form-select" formControlName="stato">
+                <option value="">Tutti</option>
+                @for (stato of stati; track stato) {
+                <option [value]="stato">{{ stato }}</option>
+                }
+            </select>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-2">
+            <label class="form-label fw-semibold small">Categoria</label>
+            <select class="form-select" formControlName="categoria">
+                <option value="">Tutte</option>
+                @for (cat of categorie(); track cat) {
+                <option [value]="cat">{{ cat }}</option>
+                }
+            </select>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <label class="form-label fw-semibold small">Scadenza dal</label>
+            <input class="form-control" type="date" formControlName="scadenzaDa">
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <label class="form-label fw-semibold small">Scadenza al</label>
+            <input class="form-control" type="date" formControlName="scadenzaA">
+        </div>
+        <div class="col-12 col-lg-2">
+            <button class="btn btn-outline-secondary w-100" type="button" (click)="reset()">Azzera filtri</button>
+        </div>
+    </form>
+</div>
+
+<div class="card p-3">
+    <div class="d-flex flex-wrap gap-2 mb-3">
+        @for (item of viste; track item.key) {
+        <button
+            class="btn btn-sm"
+            type="button"
+            [class.btn-success]="vista() === item.key"
+            [class.btn-outline-secondary]="vista() !== item.key"
+            (click)="vista.set(item.key)">
+            {{ item.label }} ({{ contaVista(item.key) }})
+        </button>
+        }
+    </div>
+
+    @if (loading()) {
+    <div class="text-center text-muted border rounded p-4">Caricamento…</div>
+    } @else if (visibili().length === 0) {
+    <div class="text-center text-muted border rounded p-4">Nessun corso da mostrare con i filtri selezionati</div>
+    } @else {
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Corso</th>
+                    <th>Categoria</th>
+                    <th>Durata</th>
+                    <th>Assegnato il</th>
+                    <th>Scadenza</th>
+                    <th>Stato</th>
+                    <th>Completato il</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (assegnazione of visibili(); track assegnazione.id) {
+                <tr>
+                    <td>
+                        <strong>{{ assegnazione.corso.titolo }}</strong>
+                        @if (assegnazione.corso.obbligatorio) {
+                        <span class="badge text-bg-warning ms-1">Obbligatorio</span>
+                        }
+                    </td>
+                    <td>{{ assegnazione.corso.categoria }}</td>
+                    <td>{{ assegnazione.corso.durataOre }} h</td>
+                    <td>{{ assegnazione.dataAssegnazione }}</td>
+                    <td>{{ assegnazione.dataScadenza }}</td>
+                    <td>
+                        <span class="badge" [class]="'badge ' + statoBadgeClass(assegnazione.stato)">{{ assegnazione.stato }}</span>
+                    </td>
+                    <td>{{ assegnazione.dataCompletamento ?? '—' }}</td>
+                    <td class="text-end">
+                        <div class="d-flex flex-wrap justify-content-end gap-2">
+                            <a class="btn btn-outline-secondary btn-sm" [routerLink]="['/assegnazioni', assegnazione.id]">Dettaglio</a>
+                            @if (assegnazione.stato === 'Assegnato' || assegnazione.stato === 'Scaduto') {
+                            <button
+                                class="btn btn-success btn-sm"
+                                type="button"
+                                (click)="completa(assegnazione)"
+                                [disabled]="busy() === assegnazione.id">
+                                Segna come completato
+                            </button>
+                            }
+                        </div>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    }
+</div>

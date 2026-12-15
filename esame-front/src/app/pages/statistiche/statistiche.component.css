@@ -1,0 +1,13 @@
+:host {
+    display: block;
+}
+
+.card.h-100.p-3 {
+    border-left: 4px solid var(--brand);
+}
+
+.card .fs-3 {
+    color: var(--brand);
+    font-weight: 800 !important;
+    letter-spacing: -0.03em;
+}

@@ -1,0 +1,205 @@
+/* Tema personalizzato sopra Bootstrap */
+
+:root {
+    --brand: #0f766e;
+    --brand-dark: #115e59;
+    --brand-light: #14b8a6;
+    --brand-soft: rgba(15, 118, 110, 0.08);
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --page: #f4f7f6;
+    --bs-body-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+        sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--page);
+    color: var(--ink);
+    font-family: var(--bs-body-font-family);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--ink);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+p {
+    line-height: 1.6;
+}
+
+/* Card */
+
+.card {
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 28px -22px rgba(15, 23, 42, 0.22);
+}
+
+.card.p-3 {
+    padding: 1.25rem 1.35rem !important;
+}
+
+@media (max-width: 575.98px) {
+    .card.p-3 {
+        padding: 1rem !important;
+    }
+}
+
+/* Pulsanti */
+
+.btn {
+    --bs-btn-font-weight: 600;
+    --bs-btn-border-radius: 0.55rem;
+    --bs-btn-padding-x: 1rem;
+    --bs-btn-padding-y: 0.5rem;
+}
+
+.btn-sm {
+    --bs-btn-padding-x: 0.75rem;
+    --bs-btn-padding-y: 0.35rem;
+    --bs-btn-font-size: 0.8rem;
+}
+
+.btn-success {
+    --bs-btn-bg: var(--brand);
+    --bs-btn-border-color: var(--brand);
+    --bs-btn-hover-bg: var(--brand-dark);
+    --bs-btn-hover-border-color: var(--brand-dark);
+    --bs-btn-active-bg: var(--brand-dark);
+    --bs-btn-active-border-color: var(--brand-dark);
+    --bs-btn-disabled-bg: #86bfb9;
+    --bs-btn-disabled-border-color: #86bfb9;
+    box-shadow: 0 6px 14px -8px rgba(15, 118, 110, 0.65);
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: #334155;
+    --bs-btn-border-color: #cbd5e1;
+    --bs-btn-bg: #ffffff;
+    --bs-btn-hover-color: var(--ink);
+    --bs-btn-hover-bg: #f8fafc;
+    --bs-btn-hover-border-color: #94a3b8;
+    --bs-btn-active-bg: #f1f5f9;
+    --bs-btn-active-border-color: #94a3b8;
+}
+
+.btn-danger {
+    --bs-btn-bg: #dc3545;
+    --bs-btn-border-color: #dc3545;
+    --bs-btn-hover-bg: #bb2d3b;
+    --bs-btn-hover-border-color: #bb2d3b;
+}
+
+/* Form */
+
+.form-label {
+    margin-bottom: 0.4rem;
+    color: #475569;
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+}
+
+.form-control,
+.form-select {
+    padding: 0.6rem 0.85rem;
+    border-color: #dbe3e9;
+    border-radius: 0.55rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-control::placeholder {
+    color: #94a3b8;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #5eead4;
+    box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.14);
+}
+
+.form-check-input:checked {
+    background-color: var(--brand);
+    border-color: var(--brand);
+}
+
+.form-check-label {
+    color: #334155;
+    font-size: 0.92rem;
+}
+
+/* Tabelle */
+
+.table {
+    --bs-table-border-color: #e9eef2;
+    --bs-table-color: #1e293b;
+    margin-bottom: 0;
+}
+
+.table thead th {
+    padding-top: 0.35rem;
+    padding-bottom: 0.7rem;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom-color: var(--line);
+}
+
+.table tbody td {
+    padding: 0.85rem 0.65rem;
+    vertical-align: middle;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.table tbody tr:hover > td {
+    background-color: #f8fbfa;
+}
+
+/* Badge, alert, progress */
+
+.badge {
+    padding: 0.4em 0.75em;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    border-radius: 999px;
+}
+
+.alert {
+    border: 0;
+    border-radius: 0.65rem;
+}
+
+.progress {
+    height: 8px;
+    background-color: #e9eff1;
+    border-radius: 999px;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, var(--brand-light), var(--brand));
+    border-radius: 999px;
+}
+
+/* Stati vuoti */
+
+.border.rounded.text-center.text-muted.p-4 {
+    background-color: #fbfdfd;
+    border-style: dashed !important;
+    border-color: #cbd5e1 !important;
+    color: var(--muted) !important;
+}

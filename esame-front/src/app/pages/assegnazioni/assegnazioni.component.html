@@ -1,0 +1,177 @@
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+    <div>
+        <h1 class="h3 fw-bold mb-0">Assegnazioni</h1>
+        <p class="text-muted mb-0">Assegna i corsi ai dipendenti e monitora lo stato</p>
+    </div>
+    <button class="btn btn-success" type="button" (click)="nuova()">+ Nuova assegnazione</button>
+</div>
+
+@if (nuovaVisible()) {
+<div class="card p-3 mb-4">
+    <h2 class="h5 fw-bold mb-3">Nuova assegnazione</h2>
+    <form [formGroup]="nuovaForm" (ngSubmit)="crea()">
+        <div class="row g-3">
+            <div class="col-12 col-md-4">
+                <label class="form-label fw-semibold small">Dipendente *</label>
+                <select class="form-select" formControlName="dipendenteId">
+                    <option value="">Seleziona…</option>
+                    @for (dipendente of dipendenti(); track dipendente.id) {
+                    <option [value]="dipendente.id">{{ dipendente.fullName }}</option>
+                    }
+                </select>
+                @if (nuovaSubmitted() && nuovaForm.controls.dipendenteId.invalid) {
+                <div class="text-danger small mt-1">Seleziona un dipendente</div>
+                }
+            </div>
+            <div class="col-12 col-md-4">
+                <label class="form-label fw-semibold small">Corso *</label>
+                <select class="form-select" formControlName="corsoId">
+                    <option value="">Seleziona…</option>
+                    @for (corso of corsiAttivi(); track corso.id) {
+                    <option [value]="corso.id">{{ corso.titolo }} ({{ corso.categoria }})</option>
+                    }
+                </select>
+                @if (nuovaSubmitted() && nuovaForm.controls.corsoId.invalid) {
+                <div class="text-danger small mt-1">Seleziona un corso</div>
+                }
+            </div>
+            <div class="col-12 col-md-4">
+                <label class="form-label fw-semibold small">Data di scadenza *</label>
+                <input class="form-control" type="date" [min]="oggi" formControlName="dataScadenza">
+                @if (nuovaSubmitted() && nuovaForm.controls.dataScadenza.invalid) {
+                <div class="text-danger small mt-1">Indica la data di scadenza</div>
+                }
+            </div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            <button class="btn btn-success" type="submit" [disabled]="saving()">
+                {{ saving() ? 'Salvataggio…' : 'Assegna' }}
+            </button>
+            <button class="btn btn-outline-secondary" type="button" (click)="nuovaVisible.set(false)">Annulla</button>
+        </div>
+    </form>
+</div>
+}
+
+@if (modificaMeta(); as meta) {
+<div class="card p-3 mb-4">
+    <h2 class="h5 fw-bold mb-3">Modifica assegnazione — {{ meta.titolo }} / {{ meta.dipendente }}</h2>
+    <form [formGroup]="modificaForm" (ngSubmit)="salvaModifica()">
+        <div class="row g-3">
+            <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold small">Data di scadenza *</label>
+                <input class="form-control" type="date" [min]="meta.dataAssegnazione" formControlName="dataScadenza">
+                @if (modificaSubmitted() && modificaForm.controls.dataScadenza.invalid) {
+                <div class="text-danger small mt-1">Indica la data di scadenza</div>
+                }
+            </div>
+            <div class="col-12 col-md-6">
+                <label class="form-label fw-semibold small">Stato</label>
+                <select class="form-select" formControlName="stato">
+                    @for (stato of stati; track stato) {
+                    <option [value]="stato">{{ stato }}</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            <button class="btn btn-success" type="submit" [disabled]="saving()">Salva</button>
+            <button class="btn btn-outline-secondary" type="button" (click)="modificaMeta.set(null)">Annulla</button>
+        </div>
+    </form>
+</div>
+}
+
+<div class="card p-3 mb-4">
+    <form class="row g-3" [formGroup]="filterForm">
+        <div class="col-12 col-sm-6 col-lg-3">
+            <label class="form-label fw-semibold small">Dipendente</label>
+            <select class="form-select" formControlName="dipendenteId">
+                <option value="">Tutti</option>
+                @for (dipendente of dipendenti(); track dipendente.id) {
+                <option [value]="dipendente.id">{{ dipendente.fullName }}</option>
+                }
+            </select>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <label class="form-label fw-semibold small">Corso</label>
+            <select class="form-select" formControlName="corsoId">
+                <option value="">Tutti</option>
+                @for (corso of corsi(); track corso.id) {
+                <option [value]="corso.id">{{ corso.titolo }}</option>
+                }
+            </select>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <label class="form-label fw-semibold small">Categoria</label>
+            <select class="form-select" formControlName="categoria">
+                <option value="">Tutte</option>
+                @for (cat of categorie(); track cat) {
+                <option [value]="cat">{{ cat }}</option>
+                }
+            </select>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+            <label class="form-label fw-semibold small">Stato</label>
+            <select class="form-select" formControlName="stato">
+                <option value="">Tutti</option>
+                @for (stato of stati; track stato) {
+                <option [value]="stato">{{ stato }}</option>
+                }
+            </select>
+        </div>
+    </form>
+</div>
+
+<div class="card p-3">
+    @if (loading()) {
+    <div class="text-center text-muted border rounded p-4">Caricamento…</div>
+    } @else if (lista().length === 0) {
+    <div class="text-center text-muted border rounded p-4">Nessuna assegnazione trovata</div>
+    } @else {
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Dipendente</th>
+                    <th>Corso</th>
+                    <th>Assegnata il</th>
+                    <th>Scadenza</th>
+                    <th>Stato</th>
+                    <th>Completata il</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (assegnazione of lista(); track assegnazione.id) {
+                <tr>
+                    <td>{{ assegnazione.dipendente.fullName }}</td>
+                    <td>
+                        <strong>{{ assegnazione.corso.titolo }}</strong>
+                        <div class="small text-muted">{{ assegnazione.corso.categoria }}</div>
+                    </td>
+                    <td>{{ assegnazione.dataAssegnazione }}</td>
+                    <td>{{ assegnazione.dataScadenza }}</td>
+                    <td>
+                        <span class="badge" [class]="'badge ' + statoBadgeClass(assegnazione.stato)">{{ assegnazione.stato }}</span>
+                    </td>
+                    <td>{{ assegnazione.dataCompletamento ?? '—' }}</td>
+                    <td class="text-end">
+                        <div class="d-flex flex-wrap justify-content-end gap-2">
+                            <a class="btn btn-outline-secondary btn-sm" [routerLink]="['/assegnazioni', assegnazione.id]">Dettaglio</a>
+                            <button class="btn btn-outline-secondary btn-sm" type="button" (click)="modifica(assegnazione)">Modifica</button>
+                            @if (assegnazione.stato !== 'Completato' && assegnazione.stato !== 'Annullato') {
+                            <button class="btn btn-outline-secondary btn-sm" type="button" (click)="annulla(assegnazione)">Annulla</button>
+                            }
+                            @if (assegnazione.stato !== 'Completato') {
+                            <button class="btn btn-danger btn-sm" type="button" (click)="elimina(assegnazione)">Elimina</button>
+                            }
+                        </div>
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    }
+</div>

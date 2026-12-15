@@ -1,0 +1,20 @@
+@if (authSrv.isAuthenticated()) {
+<app-nav-bar></app-nav-bar>
+}
+
+<main [class]="authSrv.isAuthenticated() ? 'container py-4' : ''">
+    <router-outlet></router-outlet>
+</main>
+
+<div class="position-fixed bottom-0 end-0 p-3 d-flex flex-column gap-2 z-3" aria-live="polite">
+    @for (toast of notifySrv.toasts(); track toast.id) {
+    <button
+        class="alert py-2 px-3 mb-0 text-start border-0"
+        type="button"
+        [class.alert-success]="toast.type !== 'error'"
+        [class.alert-danger]="toast.type === 'error'"
+        (click)="notifySrv.dismiss(toast.id)">
+        {{ toast.text }}
+    </button>
+    }
+</div>

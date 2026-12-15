@@ -1,0 +1,14 @@
+<li class="nav-item" ngbDropdown display="dynamic" placement="bottom-end">
+    <a class="nav-link p-0 d-flex align-items-center gap-2 fw-semibold text-dark" tabindex="0" ngbDropdownToggle role="button">
+        <img [src]="user().picture" width="32" height="32" class="profile-picture rounded-circle object-fit-cover" alt="Immagine del profilo">
+        <span class="d-none d-sm-inline">
+            {{ user().fullName }}
+            <small class="d-none d-md-block text-muted fw-normal">
+                {{ user().role === 'referente' ? 'Referente Academy' : 'Dipendente' }}
+            </small>
+        </span>
+    </a>
+    <div ngbDropdownMenu class="dropdown-menu">
+        <a ngbDropdownItem class="text-danger px-3 py-2" role="button" (click)="logout()">Esci</a>
+    </div>
+</li>

@@ -1,0 +1,19 @@
+:host {
+    display: block;
+}
+
+.card h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.card .card {
+    background-color: #f8fbfa;
+    border-color: #e6eef0;
+    box-shadow: none;
+}
+
+.card p {
+    line-height: 1.65;
+}
