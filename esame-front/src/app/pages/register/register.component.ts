@@ -43,10 +43,10 @@ export class RegisterComponent {
     if (this.registerForm.valid) {
       const { firstName, lastName, role, picture, username, password } = this.registerForm.value;
       this.authSrv.register(
-        firstName!,
-        lastName!,
+        firstName!.trim(),
+        lastName!.trim(),
         role as Role,
-        picture!,
+        picture!.trim(),
         username!.trim(),
         password!
       )
@@ -64,7 +64,8 @@ export class RegisterComponent {
         .filter(([, control]) => control.invalid)
         .map(([name]) => name)
         .join(', ');
-      this.errorMessage.set(`Campi non validi: ${campiNonValidi}`);
+      console.log('Valori form:', this.registerForm.value, 'Invalidi:', campiNonValidi);
+      this.errorMessage.set(`Campi non validi o non rilevati: ${campiNonValidi}`);
     }
   }
 }
