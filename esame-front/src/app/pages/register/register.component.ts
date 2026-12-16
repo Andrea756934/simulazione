@@ -14,7 +14,7 @@ import { errorMessage as getErrorMessage } from '../../utils/http-error';
     RouterLink
   ],
   templateUrl: './register.component.html',
-    styleUrl: './register.component.css',
+  styleUrl: './register.component.css',
 })
 export class RegisterComponent {
   protected fb = inject(FormBuilder);
@@ -47,18 +47,24 @@ export class RegisterComponent {
         lastName!,
         role as Role,
         picture!,
-        username!,
+        username!.trim(),
         password!
       )
         .pipe(
           catchError(response => {
-            this.errorMessage.set(getErrorMessage(response));
+            this.errorMessage.set(getErrorMessage(response) || `Errore server (${response.status})`);
             return throwError(() => response);
           })
         )
         .subscribe(() => {
-          this.router.navigate(['/login'])
+          this.router.navigate(['/login']);
         });
+    } else {
+      const campiNonValidi = Object.entries(this.registerForm.controls)
+        .filter(([, control]) => control.invalid)
+        .map(([name]) => name)
+        .join(', ');
+      this.errorMessage.set(`Campi non validi: ${campiNonValidi}`);
     }
   }
 }
